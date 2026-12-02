@@ -45,7 +45,10 @@ trait EventTestTrait
         $cpuTimes = [];
         $cpuTimeDeltas = [];
         if (class_exists(CpuTime::class)) {
-            /** @psalm-suppress MixedAssignment CpuTime is unavailable on older PHPUnit versions. */
+            /**
+             * @psalm-suppress MixedAssignment CpuTime is unavailable on older PHPUnit versions.
+             * @psalm-suppress InternalMethod PHPUnit exposes no public factory for a zero CPU time.
+             */
             $zeroCpuTime = CpuTime::fromSecondsAndNanoseconds(0, 0);
             $cpuTimes = [$zeroCpuTime, $zeroCpuTime, $zeroCpuTime];
             $cpuTimeDeltas = [...$cpuTimes, ...$cpuTimes];
@@ -56,6 +59,7 @@ trait EventTestTrait
          * @psalm-suppress TooManyArguments
          * @psalm-suppress InvalidArgument PHPUnit 13 requires the CPU time arguments.
          * @psalm-suppress InternalMethod
+         * @psalm-suppress InternalClass The event fixture needs a concrete telemetry snapshot.
          * @psalm-suppress PossiblyNullArgument
          */
         $snapshot = new Snapshot(
