@@ -139,6 +139,7 @@ final class AllureAdapter implements AllureAdapterInterface
             ),
         );
 
+        /** @psalm-suppress WeakHash Allure test IDs are non-security checksums. */
         return md5("{$info->getName()}::{$parameterNames}");
     }
 
@@ -152,6 +153,7 @@ final class AllureAdapter implements AllureAdapterInterface
             ),
         );
 
+        /** @psalm-suppress WeakHash Allure history IDs are non-security checksums. */
         return md5("{$testCaseId}::{$info->getName()}::{$parameterValues}");
     }
 }
