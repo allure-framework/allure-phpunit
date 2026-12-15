@@ -134,11 +134,15 @@ trait EventTestTrait
         ?string $description = null,
     ): Throwable {
         $throwable = new Exception($message ?? 'message');
+        $errorFlag = method_exists(Throwable::class, 'isError') ? [false] : [];
 
         /**
          * @var Throwable
          * @psalm-suppress InaccessibleMethod
          * @psalm-suppress InternalMethod
+         * @psalm-suppress TooFewArguments PHPUnit 13 adds an error flag.
+         * @psalm-suppress TooManyArguments Older PHPUnit versions have no error flag.
+         * @psalm-suppress InvalidArgument PHPUnit 13 requires the error flag.
          */
         return method_exists(Throwable::class, 'from')
             ? Throwable::from($throwable) // early PHPUnit 10
@@ -148,6 +152,7 @@ trait EventTestTrait
                 $description ?? 'description',
                 $throwable->getTraceAsString(),
                 null,
+                ...$errorFlag,
             );
     }
 

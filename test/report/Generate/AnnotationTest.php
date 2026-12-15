@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Qameta\Allure\PHPUnit\Test\Report\Generate;
 
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 use Qameta\Allure\Attribute;
 use Yandex\Allure\Adapter\Annotation\Description;
@@ -15,6 +16,7 @@ use Yandex\Allure\Adapter\Model\DescriptionType;
 use Yandex\Allure\Adapter\Model\ParameterKind;
 use Yandex\Allure\Adapter\Model\SeverityLevel;
 
+#[DoesNotPerformAssertions]
 final class AnnotationTest extends TestCase
 {
     /**
@@ -23,7 +25,6 @@ final class AnnotationTest extends TestCase
     #[Attribute\DisplayName('Legacy description annotation is reported as test description')]
     public function testLegacyDescriptionAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     #[
@@ -32,7 +33,6 @@ final class AnnotationTest extends TestCase
     ]
     public function testNativeDescriptionAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -41,7 +41,6 @@ final class AnnotationTest extends TestCase
     #[Attribute\Description('Test native description with <b>HTML</b>', true)]
     public function testMixedDescriptionAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -50,7 +49,6 @@ final class AnnotationTest extends TestCase
     #[Attribute\DisplayName('Legacy severity annotation is reported as test severity')]
     public function testLegacySeverityAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     #[
@@ -59,7 +57,6 @@ final class AnnotationTest extends TestCase
     ]
     public function testNativeSeverityAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -71,7 +68,6 @@ final class AnnotationTest extends TestCase
     ]
     public function testMixedSeverityAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -80,14 +76,12 @@ final class AnnotationTest extends TestCase
     #[Attribute\DisplayName('Legacy parameter')]
     public function testLegacyParameterAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     #[Attribute\Parameter('foo', 'native foo')]
     #[Attribute\Parameter('bar', 'native bar')]
     public function testNativeParameterAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -97,7 +91,6 @@ final class AnnotationTest extends TestCase
     #[Attribute\Parameter('bar', 'native baz')]
     public function testMixedParameterAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -105,14 +98,12 @@ final class AnnotationTest extends TestCase
      */
     public function testLegacyStoriesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     #[Attribute\Story('Native story 1')]
     #[Attribute\Story('Native story 2')]
     public function testNativeStoriesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -122,7 +113,6 @@ final class AnnotationTest extends TestCase
     #[Attribute\Story('Mixed story 2')]
     public function testMixedStoriesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -130,14 +120,12 @@ final class AnnotationTest extends TestCase
      */
     public function testLegacyFeaturesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     #[Attribute\Feature('Native feature 1')]
     #[Attribute\Feature('Native feature 2')]
     public function testNativeFeaturesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 
     /**
@@ -147,6 +135,5 @@ final class AnnotationTest extends TestCase
     #[Attribute\Feature('Mixed feature 2')]
     public function testMixedFeaturesAnnotation(): void
     {
-        $this->expectNotToPerformAssertions();
     }
 }
